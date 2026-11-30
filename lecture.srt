@@ -1,0 +1,436 @@
+1
+00:00:00,350 --> 00:00:02,748
+Imagine a young student living in
+
+2
+00:00:02,748 --> 00:00:04,783
+a rural village in Ethiopia.
+
+3
+00:00:04,783 --> 00:00:07,182
+Every morning, this student walks
+
+4
+00:00:07,182 --> 00:00:09,071
+a long distance to school.
+
+5
+00:00:09,071 --> 00:00:11,179
+The classroom is overcrowded.
+
+6
+00:00:11,179 --> 00:00:12,633
+There are not enough
+
+7
+00:00:12,633 --> 00:00:14,813
+books, computers, or teachers.
+
+8
+00:00:14,813 --> 00:00:17,066
+One day, the student encounters
+
+9
+00:00:17,066 --> 00:00:19,464
+a difficult mathematical problem.
+
+10
+00:00:19,464 --> 00:00:21,427
+The teacher is unavailable.
+
+11
+00:00:21,427 --> 00:00:23,607
+There is nobody to explain it.
+
+12
+00:00:23,607 --> 00:00:26,151
+The student asks a simple question:
+
+13
+00:00:26,151 --> 00:00:28,912
+'Will I ever have the same opportunity
+
+14
+00:00:28,912 --> 00:00:31,529
+to learn as students in big cities?'
+
+15
+00:00:31,529 --> 00:00:34,218
+This is not just one student's story.
+
+16
+00:00:34,218 --> 00:00:36,834
+It represents the dreams of millions
+
+17
+00:00:36,834 --> 00:00:38,942
+of children around the world.
+
+18
+00:00:39,842 --> 00:00:41,847
+But what if technology could
+
+19
+00:00:41,847 --> 00:00:43,493
+help change this story?
+
+20
+00:00:43,493 --> 00:00:46,930
+Welcome to the world of Artificial Intelligence.
+
+21
+00:00:46,930 --> 00:00:49,507
+Artificial Intelligence, or AI, is a
+
+22
+00:00:49,507 --> 00:00:52,299
+field of computer science that develops
+
+23
+00:00:52,299 --> 00:00:55,163
+systems capable of performing tasks that
+
+24
+00:00:55,163 --> 00:00:57,740
+normally require human intelligence.
+
+25
+00:00:57,740 --> 00:01:01,606
+These tasks include learning, reasoning, understanding
+
+26
+00:01:01,606 --> 00:01:05,257
+language, recognizing images, and solving problems.
+
+27
+00:01:05,257 --> 00:01:06,116
+For example:
+
+28
+00:01:06,116 --> 00:01:07,548
+AI can help students
+
+29
+00:01:07,548 --> 00:01:10,626
+understand difficult mathematical concepts.
+
+30
+00:01:10,626 --> 00:01:12,631
+AI can translate educational
+
+31
+00:01:12,631 --> 00:01:15,137
+materials into different languages.
+
+32
+00:01:15,137 --> 00:01:18,430
+AI can help doctors identify diseases earlier.
+
+33
+00:01:18,430 --> 00:01:20,935
+AI can help farmers predict weather
+
+34
+00:01:20,935 --> 00:01:24,229
+conditions and improve agricultural decisions.
+
+35
+00:01:24,229 --> 00:01:25,732
+But how does it work?
+
+36
+00:01:25,732 --> 00:01:28,309
+AI systems learn patterns from data.
+
+37
+00:01:28,309 --> 00:01:32,676
+Through machine learning, computers identify relationships in
+
+38
+00:01:32,676 --> 00:01:35,683
+information and use what they have learned
+
+39
+00:01:35,683 --> 00:01:38,690
+to make predictions or generate responses.
+
+40
+00:01:39,590 --> 00:01:41,579
+Let's return to our student.
+
+41
+00:01:41,579 --> 00:01:43,995
+This time, something is different.
+
+42
+00:01:43,995 --> 00:01:45,771
+The student has access to
+
+43
+00:01:45,771 --> 00:01:48,116
+an AI-powered learning assistant.
+
+44
+00:01:48,116 --> 00:01:50,105
+Instead of simply giving the
+
+45
+00:01:50,105 --> 00:01:52,521
+answer, the assistant explains the
+
+46
+00:01:52,521 --> 00:01:54,937
+mathematical problem step by step.
+
+47
+00:01:54,937 --> 00:01:57,353
+The student asks another question.
+
+48
+00:01:57,353 --> 00:01:58,276
+Then another.
+
+49
+00:01:58,276 --> 00:02:01,758
+For the first time, learning becomes interactive.
+
+50
+00:02:01,758 --> 00:02:03,889
+The student can learn at their
+
+51
+00:02:03,889 --> 00:02:06,873
+own pace, practice difficult subjects, and
+
+52
+00:02:06,873 --> 00:02:09,502
+receive explanations whenever needed.
+
+53
+00:02:09,502 --> 00:02:11,776
+Imagine what this could mean for
+
+54
+00:02:11,776 --> 00:02:14,973
+Ethiopia, where access to quality educational
+
+55
+00:02:14,973 --> 00:02:17,389
+resources is not equal everywhere.
+
+56
+00:02:17,389 --> 00:02:21,865
+Artificial Intelligence could help reduce educational barriers.
+
+57
+00:02:21,865 --> 00:02:23,925
+A student in a remote village
+
+58
+00:02:23,925 --> 00:02:26,696
+deserves the same opportunity to dream,
+
+59
+00:02:26,696 --> 00:02:28,970
+learn, and innovate as a student
+
+60
+00:02:28,970 --> 00:02:30,675
+in a well-equipped city.
+
+61
+00:02:30,675 --> 00:02:33,233
+Technology should not make education
+
+62
+00:02:33,233 --> 00:02:34,796
+a privilege for a few.
+
+63
+00:02:34,796 --> 00:02:36,857
+It should help make education
+
+64
+00:02:36,857 --> 00:02:38,846
+an opportunity for everyone.
+
+65
+00:02:39,746 --> 00:02:42,978
+However, we must ask an important question.
+
+66
+00:02:42,978 --> 00:02:45,985
+Is Artificial Intelligence always right?
+
+67
+00:02:45,985 --> 00:02:46,211
+No.
+
+68
+00:02:46,211 --> 00:02:47,789
+AI can make mistakes.
+
+69
+00:02:47,789 --> 00:02:51,247
+It can produce misleading information, reflect
+
+70
+00:02:51,247 --> 00:02:53,652
+biases in its training data, and
+
+71
+00:02:53,652 --> 00:02:56,208
+create privacy and security risks.
+
+72
+00:02:56,208 --> 00:02:58,688
+And perhaps the biggest danger is
+
+73
+00:02:58,688 --> 00:03:01,846
+not that machines will become intelligent.
+
+74
+00:03:01,846 --> 00:03:03,123
+It is that humans
+
+75
+00:03:03,123 --> 00:03:05,303
+may stop thinking critically.
+
+76
+00:03:05,303 --> 00:03:08,084
+AI should support human intelligence,
+
+77
+00:03:08,084 --> 00:03:10,114
+not replace human judgment.
+
+78
+00:03:10,114 --> 00:03:14,699
+We need responsible developers, ethical researchers, educated
+
+79
+00:03:14,699 --> 00:03:18,082
+users, and systems that respect human values.
+
+80
+00:03:18,082 --> 00:03:22,141
+Because progress without responsibility can create new
+
+81
+00:03:22,141 --> 00:03:25,298
+problems instead of solving existing ones.
+
+82
+00:03:26,198 --> 00:03:28,788
+Think about that young student again.
+
+83
+00:03:28,788 --> 00:03:31,658
+Perhaps one day, that student will become
+
+84
+00:03:31,658 --> 00:03:34,248
+a doctor who saves lives, an engineer
+
+85
+00:03:34,248 --> 00:03:37,608
+who builds solutions, a researcher who discovers
+
+86
+00:03:37,608 --> 00:03:40,198
+something new, or an AI developer who
+
+87
+00:03:40,198 --> 00:03:43,138
+creates technology for millions of people.
+
+88
+00:03:43,138 --> 00:03:45,938
+And perhaps the opportunity that changed
+
+89
+00:03:45,938 --> 00:03:48,668
+everything began with a simple question
+
+90
+00:03:48,668 --> 00:03:50,348
+and access to knowledge.
+
+91
+00:03:50,348 --> 00:03:52,868
+Artificial Intelligence is powerful.
+
+92
+00:03:52,868 --> 00:03:54,618
+But its true value is not
+
+93
+00:03:54,618 --> 00:03:57,698
+measured by how intelligent machines become.
+
+94
+00:03:57,698 --> 00:03:59,728
+Its true value is measured by
+
+95
+00:03:59,728 --> 00:04:02,038
+how much it improves human lives.
+
+96
+00:04:02,038 --> 00:04:04,908
+As future professionals, researchers, and
+
+97
+00:04:04,908 --> 00:04:07,498
+innovators, we have a responsibility.
+
+98
+00:04:07,498 --> 00:04:09,108
+We should not only ask:
+
+99
+00:04:09,108 --> 00:04:11,768
+'What can Artificial Intelligence do?'
+
+100
+00:04:11,768 --> 00:04:13,098
+We should also ask:
+
+101
+00:04:13,098 --> 00:04:15,758
+'Who will benefit from it?' 'Who might
+
+102
+00:04:15,758 --> 00:04:18,418
+be left behind?' And most importantly:
+
+103
+00:04:18,418 --> 00:04:20,308
+'How can we use it to build
+
+104
+00:04:20,308 --> 00:04:23,528
+a better world?' Because behind every dataset,
+
+105
+00:04:23,528 --> 00:04:27,238
+every algorithm, and every intelligent machine, there
+
+106
+00:04:27,238 --> 00:04:28,708
+are real human lives.
+
+107
+00:04:28,708 --> 00:04:31,438
+Technology may create intelligence, but
+
+108
+00:04:31,438 --> 00:04:33,538
+humanity must give it purpose.
+
+109
+00:04:33,538 --> 00:04:34,238
+Thank you.
+

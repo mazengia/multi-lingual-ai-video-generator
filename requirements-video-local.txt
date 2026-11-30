@@ -1,0 +1,7 @@
+# Install PyTorch >=2.4 with a build suitable for your CPU/CUDA system first:
+# https://pytorch.org/get-started/locally/
+diffusers>=0.32.0
+transformers>=4.49.0
+accelerate>=1.2.0
+safetensors>=0.4.5
+sentencepiece>=0.2.0

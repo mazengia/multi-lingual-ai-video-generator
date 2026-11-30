@@ -1,0 +1,257 @@
+{
+  "title": "AI and the Future of Education",
+  "style": "cinematic documentary footage, realistic, natural lighting, shallow depth of field, smooth camera movement, no text, no logos",
+  "provider": "fal",
+  "scenes": [
+    {
+      "heading": "The Emotional Beginning",
+      "seconds": 39.6,
+      "shots": [
+        {
+          "prompt": "Shot on a real cinema camera, handheld, natural light. A modern university lecture hall at dusk with warm dim lights. A male Ethiopian lecturer in his 40s with short black hair, glasses and a navy blazer stands quietly in front of the class and begins to speak softly, with a projector glow behind him. Close-ups of young Ethiopian university students at desks with open laptops and notebooks, fully silent and focused. Cut to documentary footage: a teenage Ethiopian girl in a worn blue school uniform studies an old textbook at night under a single small lamp, tired and confused. Cut to her walking a long dusty road at sunrise with a school bag past highland fields, then an overcrowded village classroom with few books. Cut back to the hall: a female student in the front row lowers her pen and her eyes fill with tears, wide establishing shot",
+          "query": "ethiopian school student"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, handheld, natural light. A modern university lecture hall at dusk with warm dim lights. A male Ethiopian lecturer in his 40s with short black hair, glasses and a navy blazer stands quietly in front of the class and begins to speak softly, with a projector glow behind him. Close-ups of young Ethiopian university students at desks with open laptops and notebooks, fully silent and focused. Cut to documentary footage: a teenage Ethiopian girl in a worn blue school uniform studies an old textbook at night under a single small lamp, tired and confused. Cut to her walking a long dusty road at sunrise with a school bag past highland fields, then an overcrowded village classroom with few books. Cut back to the hall: a female student in the front row lowers her pen and her eyes fill with tears, medium shot",
+          "query": "ethiopian books classroom"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, handheld, natural light. A modern university lecture hall at dusk with warm dim lights. A male Ethiopian lecturer in his 40s with short black hair, glasses and a navy blazer stands quietly in front of the class and begins to speak softly, with a projector glow behind him. Close-ups of young Ethiopian university students at desks with open laptops and notebooks, fully silent and focused. Cut to documentary footage: a teenage Ethiopian girl in a worn blue school uniform studies an old textbook at night under a single small lamp, tired and confused. Cut to her walking a long dusty road at sunrise with a school bag past highland fields, then an overcrowded village classroom with few books. Cut back to the hall: a female student in the front row lowers her pen and her eyes fill with tears, close-up on the details",
+          "query": "ethiopian front hall"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, handheld, natural light. A modern university lecture hall at dusk with warm dim lights. A male Ethiopian lecturer in his 40s with short black hair, glasses and a navy blazer stands quietly in front of the class and begins to speak softly, with a projector glow behind him. Close-ups of young Ethiopian university students at desks with open laptops and notebooks, fully silent and focused. Cut to documentary footage: a teenage Ethiopian girl in a worn blue school uniform studies an old textbook at night under a single small lamp, tired and confused. Cut to her walking a long dusty road at sunrise with a school bag past highland fields, then an overcrowded village classroom with few books. Cut back to the hall: a female student in the front row lowers her pen and her eyes fill with tears, slow tracking shot",
+          "query": "ethiopian front hall"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, handheld, natural light. A modern university lecture hall at dusk with warm dim lights. A male Ethiopian lecturer in his 40s with short black hair, glasses and a navy blazer stands quietly in front of the class and begins to speak softly, with a projector glow behind him. Close-ups of young Ethiopian university students at desks with open laptops and notebooks, fully silent and focused. Cut to documentary footage: a teenage Ethiopian girl in a worn blue school uniform studies an old textbook at night under a single small lamp, tired and confused. Cut to her walking a long dusty road at sunrise with a school bag past highland fields, then an overcrowded village classroom with few books. Cut back to the hall: a female student in the front row lowers her pen and her eyes fill with tears, over-the-shoulder shot",
+          "query": "ethiopian front hall"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, handheld, natural light. A modern university lecture hall at dusk with warm dim lights. A male Ethiopian lecturer in his 40s with short black hair, glasses and a navy blazer stands quietly in front of the class and begins to speak softly, with a projector glow behind him. Close-ups of young Ethiopian university students at desks with open laptops and notebooks, fully silent and focused. Cut to documentary footage: a teenage Ethiopian girl in a worn blue school uniform studies an old textbook at night under a single small lamp, tired and confused. Cut to her walking a long dusty road at sunrise with a school bag past highland fields, then an overcrowded village classroom with few books. Cut back to the hall: a female student in the front row lowers her pen and her eyes fill with tears, low-angle shot",
+          "query": "ethiopian front hall"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, handheld, natural light. A modern university lecture hall at dusk with warm dim lights. A male Ethiopian lecturer in his 40s with short black hair, glasses and a navy blazer stands quietly in front of the class and begins to speak softly, with a projector glow behind him. Close-ups of young Ethiopian university students at desks with open laptops and notebooks, fully silent and focused. Cut to documentary footage: a teenage Ethiopian girl in a worn blue school uniform studies an old textbook at night under a single small lamp, tired and confused. Cut to her walking a long dusty road at sunrise with a school bag past highland fields, then an overcrowded village classroom with few books. Cut back to the hall: a female student in the front row lowers her pen and her eyes fill with tears, wide establishing shot",
+          "query": "ethiopian front hall"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, handheld, natural light. A modern university lecture hall at dusk with warm dim lights. A male Ethiopian lecturer in his 40s with short black hair, glasses and a navy blazer stands quietly in front of the class and begins to speak softly, with a projector glow behind him. Close-ups of young Ethiopian university students at desks with open laptops and notebooks, fully silent and focused. Cut to documentary footage: a teenage Ethiopian girl in a worn blue school uniform studies an old textbook at night under a single small lamp, tired and confused. Cut to her walking a long dusty road at sunrise with a school bag past highland fields, then an overcrowded village classroom with few books. Cut back to the hall: a female student in the front row lowers her pen and her eyes fill with tears, medium shot",
+          "query": "ethiopian front hall"
+        }
+      ]
+    },
+    {
+      "heading": "Introducing Artificial Intelligence",
+      "seconds": 60.4,
+      "shots": [
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, wide establishing shot",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, medium shot",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, close-up on the details",
+          "query": "field intelligence modern"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, slow tracking shot",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, over-the-shoulder shot",
+          "query": "students modern screen"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, low-angle shot",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, wide establishing shot",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, medium shot",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, close-up on the details",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, slow tracking shot",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, over-the-shoulder shot",
+          "query": "modern screen students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, bright and modern. In the same lecture hall the lights come up and a large projector screen shows glowing neural network graphics. The lecturer in the navy blazer walks across the stage and gestures at the screen. Over-the-shoulder shots of students typing questions to an AI chatbot on their laptops and reading the replies. Close-up of a tablet with a translation app. Quick cutaways: a doctor reviewing a medical scan on a monitor in a modern clinic, an Ethiopian farmer checking the weather on a smartphone in a green field. Students nodding and taking notes with interest, low-angle shot",
+          "query": "modern screen students"
+        }
+      ]
+    },
+    {
+      "heading": "AI in Education – Changing the Story",
+      "seconds": 60.9,
+      "shots": [
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, wide establishing shot",
+          "query": "shot smiling back"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, medium shot",
+          "query": "shot assistant learning"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, close-up on the details",
+          "query": "shot another smiling"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, slow tracking shot",
+          "query": "shot learning smiling"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, over-the-shoulder shot",
+          "query": "shot could educational"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, low-angle shot",
+          "query": "shot smiling student"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, wide establishing shot",
+          "query": "shot smiling back"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, medium shot",
+          "query": "shot smiling back"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, close-up on the details",
+          "query": "shot smiling back"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, slow tracking shot",
+          "query": "shot smiling back"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, over-the-shoulder shot",
+          "query": "shot smiling back"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, hopeful golden light. Documentary footage: the same teenage Ethiopian girl in the blue school uniform, now smiling and curious, sits outside her family home in daylight using a smartphone. Over-the-shoulder shot of the phone showing a step-by-step math explanation. Close-up of her face as understanding dawns while she writes the solution in a notebook. Wide shot of the village with her learning confidently. Cut back to the lecture hall: the lecturer in the navy blazer speaking warmly, and students leaning forward, some smiling, some visibly moved, low-angle shot",
+          "query": "shot smiling back"
+        }
+      ]
+    },
+    {
+      "heading": "The Other Side of AI",
+      "seconds": 47.2,
+      "shots": [
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, wide establishing shot",
+          "query": "laptop lecturer serious"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, medium shot",
+          "query": "laptop lecturer serious"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, close-up on the details",
+          "query": "information laptop lecturer"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, slow tracking shot",
+          "query": "critically human laptop"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, over-the-shoulder shot",
+          "query": "laptop lecturer serious"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, low-angle shot",
+          "query": "laptop lecturer serious"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, wide establishing shot",
+          "query": "laptop lecturer serious"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, medium shot",
+          "query": "laptop lecturer serious"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, a cooler and more serious mood. In the lecture hall the lecturer in the navy blazer pauses, then walks slowly toward the students with a serious expression. A student looks worried at a laptop showing a suspicious, misleading headline. A factory robot arm does repetitive work. A university student carefully double-checks information on a laptop, comparing several sources and taking notes. Close-up of the lecturer looking directly at the class, and students sitting still, thinking critically, close-up on the details",
+          "query": "laptop lecturer serious"
+        }
+      ]
+    },
+    {
+      "heading": "The Emotional Conclusion",
+      "seconds": 69.6,
+      "shots": [
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, wide establishing shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, medium shot",
+          "query": "final students doctor"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, close-up on the details",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, slow tracking shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, over-the-shoulder shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, low-angle shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, wide establishing shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, medium shot",
+          "query": "every final students"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, close-up on the details",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, slow tracking shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, over-the-shoulder shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, low-angle shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, wide establishing shot",
+          "query": "final students ethiopian"
+        },
+        {
+          "prompt": "Shot on a real cinema camera, warm and uplifting light. The teenage Ethiopian girl in the blue uniform, now confident, studies with classmates in a bright classroom with a laptop, laughing and collaborating. Montage: Ethiopian teachers guiding students, a doctor helping a patient, an engineer on a building site, a farmer using a tablet in a field. Cut back to the lecture hall: the lecturer in the navy blazer delivers the final lines with emotion, students listening in silence, a few wiping their eyes. Final shots: the lecturer pauses and says thank you, the students begin to applaud, and a final wide shot of the hall glowing in golden evening light, medium shot",
+          "query": "final students ethiopian"
+        }
+      ]
+    }
+  ]
+}
