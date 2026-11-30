@@ -1,0 +1,25 @@
+Bundled laughter recordings
+==========================
+
+father.wav
+  Excerpt: 0:00-0:03 from "Bursting out laughing.ogg"
+  Performer: ezwa
+  Source: https://commons.wikimedia.org/wiki/File:Bursting_out_laughing.ogg
+  License: Public domain; released by the author through PDSounds.
+
+mother.wav
+  Excerpt: 0:00-0:01.28 from "Short clip of girl laughing.wav"
+  Author: lmbubec
+  Source: https://commons.wikimedia.org/wiki/File:Short_clip_of_girl_laughing.wav
+  License: CC0 1.0 Universal Public Domain Dedication.
+
+helen.wav
+  Excerpt: 1:51-1:54 from "Baby 5 months old gabbling laughing practising voice.ogg"
+  Performer: a five-month-old boy; this is a child-laughter sound effect, not a
+  recording of the character Helen.
+  Author: stephan
+  Source: https://commons.wikimedia.org/wiki/File:Baby_5_months_old_gabbling_laughing_practising_voice.ogg
+  License: Public domain; released by the author through PDSounds.
+
+The excerpts are trimmed and converted to mono, 44.1 kHz PCM WAV for this project.
+Original recordings and license details are available from the source pages above.

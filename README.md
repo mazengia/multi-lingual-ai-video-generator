@@ -48,9 +48,11 @@ labels and separators work too, including `**አባት፦**`, `**እናት፦**`
 female, or higher-pitched child-like neural voice, respectively. Supported aliases include `Father`/`Dad`,
 `Mother`/`Mom`, and `Son`/`Daughter`; Amharic labels `አባት`, `ባል`, `እናት`, `ሚስት`, and `ልጅ` also work.
 `All:` / `ሁሉም፦` mixes the male, female, and child-like voices together. Recognized laugh directions such as
-`(እየሳቀ)`, `(እየሳቀች)`, or `[laughing]` play the matching real recording rather than speaking the direction. Add your
-own recordings as `assets/laughs/father.wav`, `assets/laughs/mother.wav`, and `assets/laughs/helen.wav`; the `--laugh-dir`
-option can point to another folder with those filenames. WAV audio is converted and mixed into the video locally.
+`(እየሳቀ)`, `(እየሳቀች)`, or `[laughing]` play the matching real recording rather than speaking the direction.
+Short father, mother, and child laugh recordings are included in `assets/laughs/`; their sources and licenses are listed in
+`assets/laughs/SOURCES.txt`. The child recording is a sound effect of an infant, not a recording of the character Helen.
+Replace the WAVs with your own recordings if preferred; the `--laugh-dir` option can point to another folder with those
+filenames. WAV audio is converted and mixed into the video locally.
 `ሁሉም፦` layers all three laugh recordings. Other parenthetical or square-bracketed directions are omitted from speech.
 Labeled dialogue requires `--lang am --tts edge`; the offline eSpeak voice cannot switch speakers.
 For example:
