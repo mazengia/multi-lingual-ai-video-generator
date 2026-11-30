@@ -43,9 +43,15 @@ python ai_video_generator.py --text narration_am.txt --lang am --tts espeak \
 To use the online neural voice instead, change `--tts espeak` to `--tts edge`. Select a specific Amharic voice with
 `--voice am-ET-AmehaNeural` (male) or `--voice am-ET-MekdesNeural` (female); optionally adjust pitch with
 `--voice-pitch +8Hz` or `--voice-pitch -5Hz`.
-For an Amharic conversation, put each turn on its own line and label it `Husband:`, `Wife:`, or `Child:`. Those labels
-select the male, female, or higher-pitched child-like neural voice, respectively. Supported aliases include
-`Father`/`Dad`, `Mother`/`Mom`, and `Son`/`Daughter`; Amharic labels `አባት`, `ባል`, `እናት`, `ሚስት`, and `ልጅ` also work.
+For an Amharic conversation, put each turn on its own line and label it `Husband:`, `Wife:`, or `Child:`. Ethiopic
+labels and separators work too, including `**አባት፦**`, `**እናት፦**`, and `**ሄለን፦**`. Those labels select the male,
+female, or higher-pitched child-like neural voice, respectively. Supported aliases include `Father`/`Dad`,
+`Mother`/`Mom`, and `Son`/`Daughter`; Amharic labels `አባት`, `ባል`, `እናት`, `ሚስት`, and `ልጅ` also work.
+`All:` / `ሁሉም፦` mixes the male, female, and child-like voices together. Recognized laugh directions such as
+`(እየሳቀ)`, `(እየሳቀች)`, or `[laughing]` play the matching real recording rather than speaking the direction. Add your
+own recordings as `assets/laughs/father.wav`, `assets/laughs/mother.wav`, and `assets/laughs/helen.wav`; the `--laugh-dir`
+option can point to another folder with those filenames. WAV audio is converted and mixed into the video locally.
+`ሁሉም፦` layers all three laugh recordings. Other parenthetical or square-bracketed directions are omitted from speech.
 Labeled dialogue requires `--lang am --tts edge`; the offline eSpeak voice cannot switch speakers.
 For example:
 ```text

@@ -60,7 +60,7 @@ video{display:block;width:100%;max-height:70vh;background:#05070d;border-radius:
 <form id="form">
 <label for="title">Video title</label><input id="title" name="title" maxlength="120" placeholder="e.g. How AI is changing education" required>
 <label for="content">Narration content</label><textarea id="content" name="content" maxlength="100000" placeholder="Write the words you want narrated. Separate ideas into sentences; the generator will arrange them into scenes." required></textarea>
-<div class="hint">The text is split into scenes automatically. Or paste a storyboard (<code>### Scene 1: Title</code>, <code>**Visual:** ...</code>, <code>**Narrator:** "..."</code>): your scenes and Visual notes are used as written, and the scene count is ignored. For Amharic dialogue, put one labeled line per turn, for example <code>Husband: ...</code>, <code>Wife: ...</code>, <code>Child: ...</code>, and select Natural neural voice (online).</div>
+<div class="hint">The text is split into scenes automatically. Or paste a storyboard (<code>### Scene 1: Title</code>, <code>**Visual:** ...</code>, <code>**Narrator:** "..."</code>): your scenes and Visual notes are used as written, and the scene count is ignored. For Amharic dialogue, put one labeled line per turn, e.g. <code>**አባት፦** ...</code>, <code>**እናት፦** ...</code>, <code>**ሄለን፦** ...</code>, <code>**ሁሉም፦** ...</code>. Select Natural neural voice (online). Laugh directions play real recordings from <code>assets/laughs/father.wav</code>, <code>mother.wav</code>, and <code>helen.wav</code>.</div>
 <div class="grid">
 <div><label for="scenes">Number of scenes</label><select id="scenes"><option>3</option><option selected>6</option><option>8</option></select></div>
 <div><label for="theme">Color theme</label><select id="theme"><option value="ocean">Ocean</option><option value="sunset">Sunset</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="mono">Mono</option></select></div>
@@ -152,6 +152,7 @@ def create_video(job_id: str, title: str, content: str, scenes: int,
         voice, pitch = AMHARIC_VOICE_PRESETS[voice_style] if lang == "am" and tts == "edge" else ("", "+0Hz")
         cfg = Config(width=width, height=height, theme=theme, lang=lang, tts=tts,
                      voice=voice, voice_pitch=pitch,
+                     laugh_dir=str(ROOT / "assets" / "laughs"),
                      llm="template" if visuals == "local-ai" else "auto",
                      images="procedural", captions=True, clips=clip_settings(visuals))
         OUTPUTS.mkdir(parents=True, exist_ok=True)

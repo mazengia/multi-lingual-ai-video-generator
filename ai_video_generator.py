@@ -135,6 +135,7 @@ class Config:
     voice: str = ""
     voice_pitch: str = "+0Hz"
     speech_rate: float = 1.0
+    laugh_dir: Optional[str] = None
     images: str = "auto"             # auto | procedural | local | pexels | pollinations
     media_dir: Optional[str] = None
     music: Optional[str] = None
@@ -331,13 +332,45 @@ def template_script(topic: str, n: int) -> Script:
 
 _STORYBOARD = re.compile(r"(?im)^\s*#{1,4}\s*Scene\s*\d+")
 _MARKER = re.compile(r"(?i)\*{0,2}\b(Visual|Narrat\w*)\b\s*:?\s*\*{0,2}\s*:?\s*\*{0,2}")
-_DIALOGUE_LINE = re.compile(r"^\s*(?:\*\*)?([^:\n*]{1,40}?)(?:\*\*)?:\s*(.+?)\s*$")
+_DIALOGUE_LINE = re.compile(r"^\s*(?:\*\*)?([^:፦፡\n*]{1,40}?)(?:\*\*)?[:፦፡]\s*(.+?)\s*$")
+_DIALOGUE_ACTION = re.compile(r"\(\s*([^)]*)\s*\)|\[\s*([^\]]*)\s*\]")
+_LAUGHTER_ACTION = re.compile(
+    r"(?i)\b(?:laugh(?:s|ed|ing)?|chuckl(?:e|es|ed|ing)?)\b|"
+    r"እየሳ(?:ቀ|ቁ|ቅ)(?:ች|ው|ችሁ|ችኋል)?|በሳቅ|ሳቀች|ሳቀ"
+)
+_AMHARIC_SPEAKERS = {
+    "husband": "male", "father": "male", "dad": "male", "man": "male", "male": "male",
+    "older man": "male", "old man": "male", "አባት": "male", "ባል": "male",
+    "wife": "female", "mother": "female", "mom": "female", "woman": "female", "female": "female",
+    "older woman": "female", "old woman": "female", "እናት": "female", "ሚስት": "female",
+    "child": "child", "kid": "child", "son": "child", "daughter": "child", "boy": "child",
+    "girl": "child", "children": "child", "helen": "child", "ሄለን": "child", "ልጅ": "child",
+    "all": "all", "everyone": "all", "everybody": "all", "ሁሉም": "all",
+}
+
+
+def dialogue_speech_parts(text: str) -> List[Tuple[str, str]]:
+    """Split a dialogue line into spoken text and recognized laugh actions."""
+    parts: List[Tuple[str, str]] = []
+    start = 0
+    for match in _DIALOGUE_ACTION.finditer(text):
+        spoken = text[start:match.start()].strip()
+        if spoken:
+            parts.append(("speech", spoken))
+        action = match.group(1) or match.group(2) or ""
+        if _LAUGHTER_ACTION.search(action):
+            parts.append(("laugh", action))
+        start = match.end()
+    spoken = text[start:].strip()
+    if spoken:
+        parts.append(("speech", spoken))
+    return parts
 
 
 def parse_dialogue(text: str) -> List[Tuple[str, str]]:
     """Return labeled speaker lines when all non-empty lines use `Speaker: words`."""
     lines = [line.strip() for line in text.splitlines() if line.strip()]
-    if len(lines) < 2:
+    if not lines:
         return []
     dialogue = []
     for line in lines:
@@ -349,7 +382,9 @@ def parse_dialogue(text: str) -> List[Tuple[str, str]]:
         if not speaker or not words:
             return []
         dialogue.append((speaker, words))
-    return dialogue if len({speaker.casefold() for speaker, _ in dialogue}) > 1 else []
+    labels = {re.sub(r"[\s_-]+", " ", speaker.casefold()).strip()
+              for speaker, _ in dialogue}
+    return dialogue if len(labels) > 1 or labels <= _AMHARIC_SPEAKERS.keys() else []
 
 
 def _clean_narration(raw: str) -> str:
@@ -576,6 +611,7 @@ class TTS:
         self.chain = (["espeak"] if cfg.lang == "am" else self.ORDER[:]) if cfg.tts == "auto" else [cfg.tts]
         self.pinned: Optional[str] = None
         self.counter = 0
+        self.laugh_cache: dict = {}
 
     # ---- individual back-ends: each writes some audio file and returns its path ----
     def _edge(self, text: str, out: Path, voice: Optional[str] = None,
@@ -653,6 +689,10 @@ class TTS:
         if dialogue:
             if self.cfg.lang != "am":
                 raise ValueError("Labeled multi-speaker dialogue currently supports Amharic only.")
+            if self.cfg.tts == "none":
+                duration = sum(max(1.5, len(words.split()) / (2.6 * self.cfg.speech_rate))
+                               for _, words in dialogue)
+                return None, duration + 0.25 * (len(dialogue) - 1)
             if self.cfg.tts != "edge":
                 raise ValueError(
                     "Labeled Amharic dialogue needs the Natural neural voice (online); "
@@ -660,14 +700,34 @@ class TTS:
                 )
             parts = []
             for index, (speaker, words) in enumerate(dialogue):
-                voice, pitch = amharic_dialogue_voice(speaker)
-                samples, duration = self._synth_single(words, voice=voice, pitch=pitch)
-                if samples is None:
-                    raise RuntimeError(f"No speech audio was produced for dialogue speaker '{speaker}'.")
-                parts.append(samples)
+                voices = amharic_dialogue_voices(speaker)
+                for kind, content in dialogue_speech_parts(words):
+                    if kind == "laugh":
+                        laughs = [self._load_laugh_recording(key)
+                                  for key in amharic_dialogue_laugh_keys(speaker)]
+                        length = max(map(len, laughs))
+                        mixed = np.zeros(length, dtype=np.float32)
+                        for samples in laughs:
+                            mixed[:len(samples)] += samples / len(laughs)
+                        parts.append(mixed)
+                        continue
+                    utterances = []
+                    for voice, pitch in voices:
+                        samples, _duration = self._synth_single(content, voice=voice, pitch=pitch)
+                        if samples is None:
+                            raise RuntimeError(f"No speech audio was produced for dialogue speaker '{speaker}'.")
+                        utterances.append(samples)
+                    if len(utterances) == 1:
+                        parts.append(utterances[0])
+                    else:
+                        length = max(map(len, utterances))
+                        mixed = np.zeros(length, dtype=np.float32)
+                        for samples in utterances:
+                            mixed[:len(samples)] += samples / len(utterances)
+                        parts.append(mixed)
                 if index + 1 < len(dialogue):
                     parts.append(np.zeros(int(0.25 * SAMPLE_RATE), dtype=np.float32))
-            audio = np.concatenate(parts[:-1]) if parts else np.zeros(0, dtype=np.float32)
+            audio = np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
             return audio, len(audio) / SAMPLE_RATE
         return self._synth_single(text)
 
@@ -713,21 +773,61 @@ class TTS:
         est = max(1.5, len(text.split()) / (2.6 * self.cfg.speech_rate))
         return None, est
 
+    def _load_laugh_recording(self, speaker: str) -> np.ndarray:
+        if speaker in self.laugh_cache:
+            return self.laugh_cache[speaker]
+        laugh_dir = Path(self.cfg.laugh_dir) if self.cfg.laugh_dir else (
+            Path(__file__).resolve().parent / "assets" / "laughs")
+        source = laugh_dir / f"{speaker}.wav"
+        if not source.is_file():
+            raise FileNotFoundError(
+                f"Real {speaker} laughter recording is missing: {source}. "
+                "Add a short WAV recording for each speaker under the laugh folder.")
+        normalized = self.tmp / f"laugh_{speaker}.wav"
+        to_wav(source, normalized)
+        samples = read_wav(normalized)
+        if len(samples) < int(0.15 * SAMPLE_RATE):
+            raise ValueError(f"Laughter recording is too short or empty: {source}")
+        peak = float(np.max(np.abs(samples)))
+        if peak == 0:
+            raise ValueError(f"Laughter recording contains no audible sound: {source}")
+        samples = (samples * (0.8 / peak)).astype(np.float32)
+        self.laugh_cache[speaker] = samples
+        return samples
 
-def amharic_dialogue_voice(speaker: str) -> Tuple[str, str]:
+
+def amharic_dialogue_voices(speaker: str) -> List[Tuple[str, str]]:
     label = re.sub(r"[\s_-]+", " ", speaker.casefold()).strip()
-    male = {"husband", "father", "dad", "man", "male", "older man", "old man", "አባት", "ባል"}
-    female = {"wife", "mother", "mom", "woman", "female", "older woman", "old woman", "እናት", "ሚስት"}
-    child = {"child", "kid", "son", "daughter", "boy", "girl", "children", "ልጅ"}
-    if label in male:
-        return "am-ET-AmehaNeural", "+0Hz"
-    if label in female:
-        return "am-ET-MekdesNeural", "+0Hz"
-    if label in child:
-        return "am-ET-MekdesNeural", "+8Hz"
+    role = _AMHARIC_SPEAKERS.get(label)
+    if role == "male":
+        return [("am-ET-AmehaNeural", "+0Hz")]
+    if role == "female":
+        return [("am-ET-MekdesNeural", "+0Hz")]
+    if role == "child":
+        return [("am-ET-MekdesNeural", "+8Hz")]
+    if role == "all":
+        return [("am-ET-AmehaNeural", "+0Hz"), ("am-ET-MekdesNeural", "+0Hz"),
+                ("am-ET-MekdesNeural", "+8Hz")]
     raise ValueError(
         f"Unknown Amharic dialogue speaker '{speaker}'. Use Husband/Father, Wife/Mother, "
-        "or Child/Son/Daughter labels."
+        "Child/Helen, or All/Everyone labels."
+    )
+
+
+def amharic_dialogue_laugh_keys(speaker: str) -> List[str]:
+    label = re.sub(r"[\s_-]+", " ", speaker.casefold()).strip()
+    role = _AMHARIC_SPEAKERS.get(label)
+    if role == "male":
+        return ["father"]
+    if role == "female":
+        return ["mother"]
+    if role == "child":
+        return ["helen"]
+    if role == "all":
+        return ["father", "mother", "helen"]
+    raise ValueError(
+        f"Unknown Amharic dialogue speaker '{speaker}'. Use Husband/Father, Wife/Mother, "
+        "Child/Helen, or All/Everyone labels."
     )
 
 
@@ -1360,6 +1460,7 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("--voice", default="")
     v.add_argument("--voice-pitch", default="+0Hz",
                    help="Edge TTS pitch adjustment, e.g. +8Hz or -5Hz (used with --tts edge)")
+    v.add_argument("--laugh-dir", help="Folder with real father.wav, mother.wav and helen.wav laugh recordings")
     v.add_argument("--rate", type=float, default=1.0, help="Speech speed multiplier")
     vis = p.add_argument_group("look")
     vis.add_argument("--aspect", default="16:9", choices=list(ASPECTS))
@@ -1419,7 +1520,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     cfg = Config(width=w, height=h, fps=fps, theme=args.theme, lang=args.lang, tone=args.tone,
                  scenes=args.scenes, duration=args.duration, llm=args.llm, llm_model=args.llm_model,
                  tts=args.tts, voice=args.voice, voice_pitch=args.voice_pitch,
-                 speech_rate=args.rate, images=args.images,
+                 speech_rate=args.rate, laugh_dir=args.laugh_dir, images=args.images,
                  media_dir=args.media_dir, music=args.music, music_volume=args.music_volume,
                  font=args.font, captions=not args.no_captions, progress_bar=not args.no_progress,
                  preset=preset, seed=args.seed, keep_temp=args.keep_temp)
