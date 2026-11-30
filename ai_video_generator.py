@@ -133,6 +133,7 @@ class Config:
     llm_model: str = ""
     tts: str = "auto"                # auto | edge | gtts | pyttsx3 | espeak | say | tone | none
     voice: str = ""
+    voice_pitch: str = "+0Hz"
     speech_rate: float = 1.0
     images: str = "auto"             # auto | procedural | local | pexels | pollinations
     media_dir: Optional[str] = None
@@ -330,9 +331,31 @@ def template_script(topic: str, n: int) -> Script:
 
 _STORYBOARD = re.compile(r"(?im)^\s*#{1,4}\s*Scene\s*\d+")
 _MARKER = re.compile(r"(?i)\*{0,2}\b(Visual|Narrat\w*)\b\s*:?\s*\*{0,2}\s*:?\s*\*{0,2}")
+_DIALOGUE_LINE = re.compile(r"^\s*(?:\*\*)?([^:\n*]{1,40}?)(?:\*\*)?:\s*(.+?)\s*$")
+
+
+def parse_dialogue(text: str) -> List[Tuple[str, str]]:
+    """Return labeled speaker lines when all non-empty lines use `Speaker: words`."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) < 2:
+        return []
+    dialogue = []
+    for line in lines:
+        line = line.replace("**", "").strip()
+        match = _DIALOGUE_LINE.fullmatch(line)
+        if not match:
+            return []
+        speaker, words = match.group(1).strip(), match.group(2).strip()
+        if not speaker or not words:
+            return []
+        dialogue.append((speaker, words))
+    return dialogue if len({speaker.casefold() for speaker, _ in dialogue}) > 1 else []
 
 
 def _clean_narration(raw: str) -> str:
+    dialogue = parse_dialogue(raw)
+    if dialogue:
+        return "\n".join(f"{speaker}: {words}" for speaker, words in dialogue)
     out = []
     for para in re.split(r"\n\s*\n|\n(?=\s*[-*]\s)", raw.strip()):
         line = " ".join(l.strip() for l in para.splitlines())
@@ -375,6 +398,19 @@ def script_from_text(text: str, n: int, title: str = "") -> Script:
     A storyboard ('### Scene 1: ...' with Visual / Narrator parts) keeps its own scenes and visual notes."""
     if _STORYBOARD.search(text):
         return script_from_storyboard(text, title)
+    dialogue = parse_dialogue(text)
+    if dialogue:
+        n = max(1, min(n, len(dialogue)))
+        groups: List[List[Tuple[str, str]]] = [[] for _ in range(n)]
+        for i, line in enumerate(dialogue):
+            groups[min(i * n // len(dialogue), n - 1)].append(line)
+        scenes = []
+        for group in (g for g in groups if g):
+            narration = "\n".join(f"{speaker}: {words}" for speaker, words in group)
+            kws = extract_keywords(" ".join(words for _, words in group))
+            heading = " ".join(w.capitalize() for w in kws[:2]) if kws else ""
+            scenes.append(Scene(heading, narration, kws))
+        return Script(title=title or (scenes[0].heading or "Conversation"), scenes=scenes)
     text = re.sub(r"\s+", " ", text).strip()
     sentences = [s for s in re.split(r"(?<=[.!?።])\s+|(?<=[。！？])", text) if s.strip()]
     if not sentences:
@@ -542,15 +578,16 @@ class TTS:
         self.counter = 0
 
     # ---- individual back-ends: each writes some audio file and returns its path ----
-    def _edge(self, text: str, out: Path) -> Path:
+    def _edge(self, text: str, out: Path, voice: Optional[str] = None,
+              pitch: Optional[str] = None) -> Path:
         import asyncio
         import edge_tts  # type: ignore
-        voice = self.cfg.voice or EDGE_VOICES.get(self.cfg.lang, "en-US-AriaNeural")
+        voice = voice or self.cfg.voice or EDGE_VOICES.get(self.cfg.lang, "en-US-AriaNeural")
         rate = f"{int(round((self.cfg.speech_rate - 1) * 100)):+d}%"
         p = out.with_suffix(".mp3")
 
         async def go():
-            await edge_tts.Communicate(text, voice, rate=rate).save(str(p))
+            await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch or self.cfg.voice_pitch).save(str(p))
         asyncio.run(go())
         return p
 
@@ -611,7 +648,32 @@ class TTS:
         return p
 
     def synth(self, text: str) -> Tuple[Optional[np.ndarray], float]:
-        """Returns (samples or None for silence, duration seconds)."""
+        """Synthesize narration or labeled dialogue into one audio segment."""
+        dialogue = parse_dialogue(text)
+        if dialogue:
+            if self.cfg.lang != "am":
+                raise ValueError("Labeled multi-speaker dialogue currently supports Amharic only.")
+            if self.cfg.tts != "edge":
+                raise ValueError(
+                    "Labeled Amharic dialogue needs the Natural neural voice (online); "
+                    "offline eSpeak NG provides only one speaker voice."
+                )
+            parts = []
+            for index, (speaker, words) in enumerate(dialogue):
+                voice, pitch = amharic_dialogue_voice(speaker)
+                samples, duration = self._synth_single(words, voice=voice, pitch=pitch)
+                if samples is None:
+                    raise RuntimeError(f"No speech audio was produced for dialogue speaker '{speaker}'.")
+                parts.append(samples)
+                if index + 1 < len(dialogue):
+                    parts.append(np.zeros(int(0.25 * SAMPLE_RATE), dtype=np.float32))
+            audio = np.concatenate(parts[:-1]) if parts else np.zeros(0, dtype=np.float32)
+            return audio, len(audio) / SAMPLE_RATE
+        return self._synth_single(text)
+
+    def _synth_single(self, text: str, voice: Optional[str] = None,
+                      pitch: Optional[str] = None) -> Tuple[Optional[np.ndarray], float]:
+        """Synthesize one utterance, optionally overriding the neural voice."""
         self.counter += 1
         out = self.tmp / f"tts_{self.counter:03d}"
         chain = [self.pinned] if self.pinned else self.chain
@@ -619,7 +681,8 @@ class TTS:
             if name == "none":
                 break
             try:
-                src = getattr(self, "_" + name)(text, out)
+                backend = getattr(self, "_" + name)
+                src = backend(text, out, voice=voice, pitch=pitch) if name == "edge" else backend(text, out)
                 wav = out.with_suffix(".norm.wav")
                 to_wav(src, wav)
                 data = read_wav(wav)
@@ -649,6 +712,23 @@ class TTS:
             self.chain = ["none"]
         est = max(1.5, len(text.split()) / (2.6 * self.cfg.speech_rate))
         return None, est
+
+
+def amharic_dialogue_voice(speaker: str) -> Tuple[str, str]:
+    label = re.sub(r"[\s_-]+", " ", speaker.casefold()).strip()
+    male = {"husband", "father", "dad", "man", "male", "older man", "old man", "አባት", "ባል"}
+    female = {"wife", "mother", "mom", "woman", "female", "older woman", "old woman", "እናት", "ሚስት"}
+    child = {"child", "kid", "son", "daughter", "boy", "girl", "children", "ልጅ"}
+    if label in male:
+        return "am-ET-AmehaNeural", "+0Hz"
+    if label in female:
+        return "am-ET-MekdesNeural", "+0Hz"
+    if label in child:
+        return "am-ET-MekdesNeural", "+8Hz"
+    raise ValueError(
+        f"Unknown Amharic dialogue speaker '{speaker}'. Use Husband/Father, Wife/Mother, "
+        "or Child/Son/Daughter labels."
+    )
 
 
 # --------------------------------------------------------------------------------------
@@ -1278,6 +1358,8 @@ def build_parser() -> argparse.ArgumentParser:
     v = p.add_argument_group("voice")
     v.add_argument("--tts", default="auto", choices=["auto", "edge", "gtts", "pyttsx3", "espeak", "say", "tone", "none"])
     v.add_argument("--voice", default="")
+    v.add_argument("--voice-pitch", default="+0Hz",
+                   help="Edge TTS pitch adjustment, e.g. +8Hz or -5Hz (used with --tts edge)")
     v.add_argument("--rate", type=float, default=1.0, help="Speech speed multiplier")
     vis = p.add_argument_group("look")
     vis.add_argument("--aspect", default="16:9", choices=list(ASPECTS))
@@ -1336,7 +1418,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     cfg = Config(width=w, height=h, fps=fps, theme=args.theme, lang=args.lang, tone=args.tone,
                  scenes=args.scenes, duration=args.duration, llm=args.llm, llm_model=args.llm_model,
-                 tts=args.tts, voice=args.voice, speech_rate=args.rate, images=args.images,
+                 tts=args.tts, voice=args.voice, voice_pitch=args.voice_pitch,
+                 speech_rate=args.rate, images=args.images,
                  media_dir=args.media_dir, music=args.music, music_volume=args.music_volume,
                  font=args.font, captions=not args.no_captions, progress_bar=not args.no_progress,
                  preset=preset, seed=args.seed, keep_temp=args.keep_temp)

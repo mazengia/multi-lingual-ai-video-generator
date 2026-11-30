@@ -31,14 +31,28 @@ is missing or does not provide the Amharic voice, generation reports an error in
 
 For more natural Amharic speech, select **Natural neural voice (online)** in the UI, or use `--tts edge` below.
 This uses Microsoft's `am-ET-MekdesNeural` voice through Edge TTS, requires internet, and sends narration text to that
-service. It is not an offline option.
+service. It is not an offline option. The UI also offers the dedicated female (`Mekdes`) and male (`Ameha`) voices.
+Child-like and older-sounding presets adjust pitch on those same voices; they are approximations, not dedicated age-specific
+speakers.
 
 For the command line, save your Amharic narration as UTF-8 text and run:
 ```bash
 python ai_video_generator.py --text narration_am.txt --lang am --tts espeak \
   --llm template --images procedural --preview -o amharic.mp4
 ```
-To use the online neural voice instead, change `--tts espeak` to `--tts edge`.
+To use the online neural voice instead, change `--tts espeak` to `--tts edge`. Select a specific Amharic voice with
+`--voice am-ET-AmehaNeural` (male) or `--voice am-ET-MekdesNeural` (female); optionally adjust pitch with
+`--voice-pitch +8Hz` or `--voice-pitch -5Hz`.
+For an Amharic conversation, put each turn on its own line and label it `Husband:`, `Wife:`, or `Child:`. Those labels
+select the male, female, or higher-pitched child-like neural voice, respectively. Supported aliases include
+`Father`/`Dad`, `Mother`/`Mom`, and `Son`/`Daughter`; Amharic labels `አባት`, `ባል`, `እናት`, `ሚስት`, and `ልጅ` also work.
+Labeled dialogue requires `--lang am --tts edge`; the offline eSpeak voice cannot switch speakers.
+For example:
+```text
+Husband: ሰላም፣ ዛሬ እንዴት ነበር?
+Wife: ጥሩ ነበር፣ አንተስ?
+Child: እኔም ደስ ብሎኛል!
+```
 The video, Amharic captions, and subtitles are created locally. `--text` uses the words you provide; a topic-only request
 uses the generic English template and is not translated. eSpeak NG and the font need to be installed before going offline.
 

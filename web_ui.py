@@ -23,6 +23,13 @@ JOB: Dict[str, object] = {
     "id": None, "running": False, "stage": "Ready", "progress": 0,
     "output": None, "error": None,
 }
+AMHARIC_VOICE_PRESETS = {
+    "female": ("am-ET-MekdesNeural", "+0Hz"),
+    "male": ("am-ET-AmehaNeural", "+0Hz"),
+    "childlike": ("am-ET-MekdesNeural", "+8Hz"),
+    "older-woman": ("am-ET-MekdesNeural", "-5Hz"),
+    "older-man": ("am-ET-AmehaNeural", "-5Hz"),
+}
 
 PAGE = r"""<!doctype html>
 <html lang="en">
@@ -53,7 +60,7 @@ video{display:block;width:100%;max-height:70vh;background:#05070d;border-radius:
 <form id="form">
 <label for="title">Video title</label><input id="title" name="title" maxlength="120" placeholder="e.g. How AI is changing education" required>
 <label for="content">Narration content</label><textarea id="content" name="content" maxlength="100000" placeholder="Write the words you want narrated. Separate ideas into sentences; the generator will arrange them into scenes." required></textarea>
-<div class="hint">The text is split into scenes automatically. Or paste a storyboard (<code>### Scene 1: Title</code>, <code>**Visual:** ...</code>, <code>**Narrator:** "..."</code>): your scenes and Visual notes are used as written, and the scene count is ignored.</div>
+<div class="hint">The text is split into scenes automatically. Or paste a storyboard (<code>### Scene 1: Title</code>, <code>**Visual:** ...</code>, <code>**Narrator:** "..."</code>): your scenes and Visual notes are used as written, and the scene count is ignored. For Amharic dialogue, put one labeled line per turn, for example <code>Husband: ...</code>, <code>Wife: ...</code>, <code>Child: ...</code>, and select Natural neural voice (online).</div>
 <div class="grid">
 <div><label for="scenes">Number of scenes</label><select id="scenes"><option>3</option><option selected>6</option><option>8</option></select></div>
 <div><label for="theme">Color theme</label><select id="theme"><option value="ocean">Ocean</option><option value="sunset">Sunset</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="mono">Mono</option></select></div>
@@ -64,6 +71,12 @@ video{display:block;width:100%;max-height:70vh;background:#05070d;border-radius:
 <div><label for="tts">Voice</label><select id="tts"><option value="auto">Automatic voice</option><option value="espeak">Offline eSpeak NG voice</option><option value="edge">Natural neural voice (online)</option><option value="none">No voice (captions only)</option></select></div>
 <div><label for="lang">Narration language</label><select id="lang"><option value="en">English</option><option value="am">Amharic (አማርኛ, offline)</option></select></div>
 </div>
+<div id="amharic-voice-row" hidden><label for="voice-style">Amharic voice</label><select id="voice-style">
+<option value="female">Female (Mekdes)</option><option value="male">Male (Ameha)</option>
+<option value="childlike">Child-like (higher pitch, Mekdes)</option>
+<option value="older-woman">Older woman-like (lower pitch, Mekdes)</option>
+<option value="older-man">Older man-like (lower pitch, Ameha)</option>
+</select><div class="hint">Only the female and male voices are dedicated speakers. Child-like and older-sounding voices are pitch-shifted approximations.</div></div>
 <div class="hint" id="visual-hint" hidden></div>
 <div class="hint" id="language-hint" hidden></div>
 <button id="submit" type="submit">Generate video</button>
@@ -84,9 +97,10 @@ if(o.value==="local-ai"){o.disabled=!c.local_ai;if(!c.local_ai)o.textContent+=" 
 const visualsSelect=document.querySelector("#visuals"),visualHint=document.querySelector("#visual-hint");
 visualsSelect.addEventListener("change",()=>{visualHint.hidden=visualsSelect.value!=="local-ai";visualHint.textContent="Local video generation is compute-intensive. CPU inference may take a very long time per shot; choose Animated illustrations (offline) for fast generation without a GPU."});
 const langSelect=document.querySelector("#lang"),ttsSelect=document.querySelector("#tts"),languageHint=document.querySelector("#language-hint");
-function updateLanguageHint(){const amharic=langSelect.value==="am";languageHint.hidden=!amharic;
-if(amharic){languageHint.textContent=ttsSelect.value==="edge"
-?"Natural Amharic neural speech uses the am-ET-MekdesNeural voice through Microsoft's online Edge TTS service. Internet is required and your narration text is sent to that service."
+const voiceStyleRow=document.querySelector("#amharic-voice-row");
+function updateLanguageHint(){const amharic=langSelect.value==="am",neural=ttsSelect.value==="edge";languageHint.hidden=!amharic;voiceStyleRow.hidden=!amharic||!neural;
+if(amharic){languageHint.textContent=neural
+?"The selected Amharic neural voice uses Microsoft's online Edge TTS service. Internet is required and your narration text is sent to that service."
 :"Offline eSpeak NG works without internet, but its Amharic voice sounds synthetic and less fluent. For a more natural voice, select Natural neural voice (online); narration text will be sent to Microsoft's Edge TTS service."}}
 langSelect.addEventListener("change",()=>{if(langSelect.value==="am"){ttsSelect.value="espeak";visualsSelect.value="illustrations"}updateLanguageHint()});
 ttsSelect.addEventListener("change",updateLanguageHint);
@@ -97,7 +111,7 @@ if(!s.output)document.querySelector("#ready").hidden=true;
 if(!s.running&&timer){clearInterval(timer);timer=null}}
 async function poll(){try{const r=await fetch("/api/status");showStatus(await r.json())}catch(e){document.querySelector("#error").textContent="Connection to the local generator was lost."}}
 form.addEventListener("submit",async e=>{e.preventDefault();document.querySelector("#ready").hidden=true;document.querySelector("#error").textContent="";
-const data={title:document.querySelector("#title").value,content:document.querySelector("#content").value,scenes:+document.querySelector("#scenes").value,theme:document.querySelector("#theme").value,aspect:document.querySelector("#aspect").value,tts:document.querySelector("#tts").value,lang:document.querySelector("#lang").value,visuals:document.querySelector("#visuals").value};
+const data={title:document.querySelector("#title").value,content:document.querySelector("#content").value,scenes:+document.querySelector("#scenes").value,theme:document.querySelector("#theme").value,aspect:document.querySelector("#aspect").value,tts:document.querySelector("#tts").value,lang:document.querySelector("#lang").value,voice_style:document.querySelector("#voice-style").value,visuals:document.querySelector("#visuals").value};
 try{const r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const s=await r.json();if(!r.ok)throw Error(s.error||"Could not start generation");seenJob=null;showStatus(s);if(!timer)timer=setInterval(poll,4000)}catch(e){result.style.display="block";document.querySelector("#error").textContent=e.message}});
 </script>
 </body></html>"""
@@ -130,12 +144,14 @@ def clip_settings(visuals: str) -> real_video.ClipSettings:
 
 def create_video(job_id: str, title: str, content: str, scenes: int,
                  theme: str, aspect: str, tts: str, lang: str = "en",
-                 visuals: str = "illustrations") -> None:
+                 visuals: str = "illustrations", voice_style: str = "female") -> None:
     try:
         script = script_from_text(content, scenes, title)
         assign_scene_visuals(script)
         width, height = ASPECTS[aspect]
+        voice, pitch = AMHARIC_VOICE_PRESETS[voice_style] if lang == "am" and tts == "edge" else ("", "+0Hz")
         cfg = Config(width=width, height=height, theme=theme, lang=lang, tts=tts,
+                     voice=voice, voice_pitch=pitch,
                      llm="template" if visuals == "local-ai" else "auto",
                      images="procedural", captions=True, clips=clip_settings(visuals))
         OUTPUTS.mkdir(parents=True, exist_ok=True)
@@ -211,6 +227,7 @@ class Handler(BaseHTTPRequestHandler):
             aspect = str(data.get("aspect", "16:9"))
             tts = str(data.get("tts", "auto"))
             lang = str(data.get("lang", "en"))
+            voice_style = str(data.get("voice_style", "female"))
             visuals = str(data.get("visuals", "illustrations"))
             if not title or not content:
                 raise ValueError("Enter both a video title and narration.")
@@ -222,6 +239,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("One of the selected video options is not supported.")
             if lang not in {"en", "am"}:
                 raise ValueError("Choose English or Amharic as the narration language.")
+            if voice_style not in AMHARIC_VOICE_PRESETS:
+                raise ValueError("Choose one of the available Amharic voice styles.")
             avail = real_video.available_providers()
             if visuals not in {"illustrations", "stock", "ai", "local-ai"}:
                 raise ValueError("Unknown visual style.")
@@ -243,7 +262,7 @@ class Handler(BaseHTTPRequestHandler):
             JOB.update(id=job_id, running=True, stage="Starting video generation...",
                        progress=0, output=None, error=None)
         threading.Thread(target=create_video,
-                         args=(job_id, title, content, scenes, theme, aspect, tts, lang, visuals),
+                         args=(job_id, title, content, scenes, theme, aspect, tts, lang, visuals, voice_style),
                          daemon=True).start()
         self.send_json(snapshot(), 202)
 
